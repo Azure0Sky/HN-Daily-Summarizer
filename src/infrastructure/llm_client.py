@@ -37,7 +37,7 @@ class LLMClient:
         response = self.client.chat.completions.create(
             model=self.model_name,
             messages=messages,
-            temperature=temperature,
+            # temperature=temperature,
         )
         return response.choices[0].message.content
 
@@ -54,7 +54,7 @@ class LLMClient:
         response = self.client.chat.completions.parse(
             model=self.model_name,
             messages=messages,
-            temperature=temperature,
+            # temperature=temperature,
             timeout=480,
             response_format=response_format
         )
@@ -74,7 +74,7 @@ class LLMClient:
         response = self.client.responses.parse(
             model=self.model_name,
             input=messages,
-            temperature=temperature,
+            # temperature=temperature,
             timeout=480,
             text_format=response_format
         )
@@ -107,7 +107,7 @@ class AsyncLLMClient:
             messages=messages,
             tools=tools,
             tool_choice='auto' if tools else 'none',
-            temperature=temperature,
+            # temperature=temperature,
             timeout=timeout
         )
         return response.choices[0].message
@@ -123,7 +123,7 @@ class AsyncLLMClient:
             messages=messages,
             tools=tools,
             tool_choice='auto' if tools else 'none',
-            temperature=temperature,
+            # temperature=temperature,
             timeout=timeout,
             response_format=response_format
         )
